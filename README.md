@@ -19,8 +19,8 @@ This tree is a working first implementation. ClipVault watches the pasteboard, s
 - Preview with **Space**, delete with **Delete**.
 - Keep a fixed history of at most 200 items. When the cap is reached, evict the oldest item to make room. Time-based expiry and unlimited retention are out of scope.
 - Keep encrypted copies of files up to 100 MB.
-- Skip concealed, transient, and auto-generated pasteboard items. Allow pause and an app exclude list.
-- Skip password-like clipboard items by default. They are not stored in history.
+- Skip concealed, transient, auto-generated, and password-manager marked pasteboard items. Allow pause and an app exclude list.
+- Store other copied text, including ordinary secrets such as API keys.
 - Encrypt history on disk with authenticated encryption: AES-GCM, key in the Keychain.
 - Wipe decrypted temp files under the paste temp folder after paste and on quit.
 
@@ -81,7 +81,7 @@ The source is public. Transparency is intended. Security cannot depend on hiding
 - Key handling is Keychain-only: a random key is created at first launch and stored in the login Keychain. There is no user password fallback. If that Keychain entry is lost, history cannot be recovered. A normal reinstall keeps the entry, so history survives.
 - No API keys, tokens, credentials, or other secrets may be committed.
 - Concealed pasteboard markers must be checked before any clip is read or stored.
-- Password-like clipboard items are skipped by default and are not stored in history.
+- Concealed or password-manager marked items are skipped. Other copied text is stored.
 - Decrypted temp files under the paste temp folder are wiped after paste and on quit.
 - Local Mac builds of the app are ad hoc signed only, with no Developer ID and no notarization.
 - Auto-paste will need Accessibility permission in a later pass. This scaffold does not request it.

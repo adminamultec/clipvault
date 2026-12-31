@@ -24,54 +24,7 @@ enum PasteboardCapture {
 
     static func shouldSkip(_ pasteboard: NSPasteboard) -> Bool {
         let types = Set(pasteboard.types ?? [])
-        if !types.isDisjoint(with: markerTypes) || !types.isDisjoint(with: passwordManagerTypes) {
-            return true
-        }
-        if let string = pasteboard.string(forType: .string), looksLikePassword(string) {
-            return true
-        }
-        return false
-    }
-
-    /// Unmarked secrets are treated as concealed and are not stored.
-    static func looksLikePassword(_ raw: String) -> Bool {
-        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard (8...128).contains(text.count) else { return false }
-        guard text.rangeOfCharacter(from: .whitespacesAndNewlines) == nil else { return false }
-
-        let lowered = text.lowercased()
-        if lowered.hasPrefix("http://") || lowered.hasPrefix("https://") || lowered.hasPrefix("file://") {
-            return false
-        }
-        if text.hasPrefix("/") || text.hasPrefix("~") {
-            return false
-        }
-        if text.contains("@"), text.contains(".") {
-            return false
-        }
-
-        var hasLower = false
-        var hasUpper = false
-        var hasDigit = false
-        var hasSymbol = false
-        for scalar in text.unicodeScalars {
-            if CharacterSet.lowercaseLetters.contains(scalar) {
-                hasLower = true
-            } else if CharacterSet.uppercaseLetters.contains(scalar) {
-                hasUpper = true
-            } else if CharacterSet.decimalDigits.contains(scalar) {
-                hasDigit = true
-            } else {
-                hasSymbol = true
-            }
-        }
-
-        let classes = [hasLower, hasUpper, hasDigit, hasSymbol].filter { $0 }.count
-        if classes >= 3 {
-            return true
-        }
-        // Letter-plus-digit tokens of typical password length, with no spaces.
-        return classes >= 2 && hasDigit && (hasLower || hasUpper) && text.count >= 10
+        return !types.isDisjoint(with: markerTypes) || !types.isDisjoint(with: passwordManagerTypes)
     }
 
     static func capture(from pasteboard: NSPasteboard) throws -> CapturedClip? {
@@ -89,9 +42,6 @@ enum PasteboardCapture {
             return image
         }
         if let rich = captureRichText(from: pasteboard) {
-            if looksLikePassword(rich.item.previewText) {
-                return nil
-            }
             return rich
         }
         if let link = captureLink(from: pasteboard) {

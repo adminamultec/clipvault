@@ -1,3 +1,4 @@
+import AppKit
 import CryptoKit
 import XCTest
 @testable import ClipVault
@@ -46,11 +47,9 @@ final class ScaffoldTests: XCTestCase {
         XCTAssertEqual(EncryptedHistoryStore.maxFileBytes, 100_000_000)
     }
 
-    func testPasswordLikeStringsAreTreatedAsConcealed() {
-        XCTAssertTrue(PasteboardCapture.looksLikePassword("Tr0ub4dor&3xtra"))
-        XCTAssertTrue(PasteboardCapture.looksLikePassword("correcthorsebatterystaple1"))
-        XCTAssertFalse(PasteboardCapture.looksLikePassword("hello world"))
-        XCTAssertFalse(PasteboardCapture.looksLikePassword("https://example.com/login"))
-        XCTAssertFalse(PasteboardCapture.looksLikePassword("ClipVault"))
+    func testSkipUsesConcealedAndPasswordManagerMarkersOnly() {
+        XCTAssertTrue(PasteboardCapture.markerTypes.contains(NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType")))
+        XCTAssertTrue(PasteboardCapture.passwordManagerTypes.contains(NSPasteboard.PasteboardType("com.agilebits.onepassword")))
+        XCTAssertTrue(PasteboardCapture.passwordManagerTypes.contains(NSPasteboard.PasteboardType("com.1password.pasteboard")))
     }
 }

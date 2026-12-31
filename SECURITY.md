@@ -16,7 +16,7 @@ ClipVault is a public GitHub repository. Anyone can read the source. That is acc
 - History keys must not come from source, plists, or committed config.
 - No API keys, tokens, credentials, or other secrets may ever be committed.
 - Concealed, transient, and auto-generated pasteboard items must be skipped before they are read or stored.
-- Password-like clipboard items are skipped by default and are not stored in history.
+- Concealed or password-manager marked items are skipped. Other copied text is stored.
 - Decrypted temp files under the paste temp folder are wiped after paste and on quit.
 - The app is ad hoc signed only, with no Developer ID and no notarization.
 
