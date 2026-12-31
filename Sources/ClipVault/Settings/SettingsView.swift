@@ -8,7 +8,7 @@ struct SettingsView: View {
             Toggle("Launch at login", isOn: $settings.launchAtLogin)
             Toggle("Pause capture", isOn: $settings.isCapturePaused)
             Text("Shortcut: Control-V")
-            Text("History retention: 7 days, 1 GB cap")
+            Text("History retention: 200 items, oldest first")
         }
         .padding()
         .frame(width: 360, height: 180)

@@ -17,7 +17,8 @@ This tree is scaffolding only. The major pieces exist as types and stubbed inter
 - Filter as you type, including later on-device OCR of image text.
 - Paste the selected item into the app you were using. **Shift-Return** pastes plain text.
 - Preview with **Space**, delete with **Delete**.
-- Keep unpinned items for 7 days, cap history at 1 GB, and keep encrypted copies of files up to 100 MB.
+- Keep a fixed history of at most 200 items. When the cap is reached, evict the oldest item to make room. Time-based expiry and unlimited retention are out of scope.
+- Keep encrypted copies of files up to 100 MB.
 - Skip concealed, transient, and auto-generated pasteboard items. Allow pause and an app exclude list.
 - Encrypt history on disk with authenticated encryption: AES-GCM, key in the Keychain.
 
