@@ -1,14 +1,15 @@
 import AppKit
+import ServiceManagement
 import SwiftUI
 
-/// Composition root for the menu bar app. Wires the stubbed services together.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let settings = SettingsStore()
     let keyStore: KeychainKeyStore
     let cipher: HistoryCipher
-    let historyStore: HistoryStore
+    let historyStore: EncryptedHistoryStore
     let pasteboardMonitor: PasteboardMonitor
+    let pasteService: PasteService
     let hotKey: GlobalHotKey
     let picker: PickerPanelController
 
@@ -16,17 +17,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let keyStore = KeychainKeyStore()
         let cipher = AESGCMHistoryCipher(keyStore: keyStore)
         let historyStore = EncryptedHistoryStore(cipher: cipher)
+        let monitor = PasteboardMonitor(store: historyStore, settings: settings)
+        let pasteService = PasteService(store: historyStore, monitor: monitor)
         self.keyStore = keyStore
         self.cipher = cipher
         self.historyStore = historyStore
-        self.pasteboardMonitor = PasteboardMonitor(store: historyStore, settings: settings)
+        self.pasteboardMonitor = monitor
+        self.pasteService = pasteService
         self.hotKey = GlobalHotKey()
-        self.picker = PickerPanelController(store: historyStore)
+        self.picker = PickerPanelController(store: historyStore, pasteService: pasteService)
         super.init()
+        monitor.onChange = { [weak self] in
+            self?.picker.reloadIfVisible()
+        }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        applyLaunchAtLogin()
         pasteboardMonitor.start()
         hotKey.registerControlV { [weak self] in
             self?.picker.toggle()
@@ -36,5 +44,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         hotKey.unregister()
         pasteboardMonitor.stop()
+    }
+
+    func applyLaunchAtLogin() {
+        do {
+            if settings.launchAtLogin {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            // Launch at login can fail for an unsigned SwiftPM binary; ignore during development.
+        }
     }
 }

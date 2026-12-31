@@ -1,28 +1,31 @@
+import CryptoKit
 import Foundation
 
-/// Authenticated encryption for history at rest. AES-GCM is the chosen primitive.
-/// Ed25519 is not used here: it signs, it does not encrypt.
 protocol HistoryCipher: AnyObject {
     func seal(_ plaintext: Data) throws -> Data
     func open(_ sealed: Data) throws -> Data
 }
 
+/// AES-GCM authenticated encryption for history at rest.
 final class AESGCMHistoryCipher: HistoryCipher {
-    private let keyStore: KeychainKeyStore
+    private let keyStore: HistoryKeyStoring
 
-    init(keyStore: KeychainKeyStore) {
+    init(keyStore: HistoryKeyStoring) {
         self.keyStore = keyStore
     }
 
     func seal(_ plaintext: Data) throws -> Data {
-        _ = try keyStore.loadOrCreateKey()
-        _ = plaintext
-        throw ClipVaultError.notImplemented("AESGCMHistoryCipher.seal")
+        let key = try keyStore.loadOrCreateKey()
+        let box = try AES.GCM.seal(plaintext, using: key)
+        guard let combined = box.combined else {
+            throw ClipVaultError.encryptionFailed
+        }
+        return combined
     }
 
     func open(_ sealed: Data) throws -> Data {
-        _ = try keyStore.loadOrCreateKey()
-        _ = sealed
-        throw ClipVaultError.notImplemented("AESGCMHistoryCipher.open")
+        let key = try keyStore.loadOrCreateKey()
+        let box = try AES.GCM.SealedBox(combined: sealed)
+        return try AES.GCM.open(box, using: key)
     }
 }
