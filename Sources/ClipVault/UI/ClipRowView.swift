@@ -1,11 +1,13 @@
+import AppKit
 import SwiftUI
 
 struct ClipRowView: View {
     let item: ClipboardItem
+    let thumbnail: NSImage?
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            thumbnail
+            thumbnailView
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.previewText)
                     .lineLimit(2)
@@ -23,22 +25,26 @@ struct ClipRowView: View {
     }
 
     @ViewBuilder
-    private var thumbnail: some View {
+    private var thumbnailView: some View {
+        if let thumbnail {
+            Image(nsImage: thumbnail)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 44, height: 44)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+        } else {
+            Image(systemName: symbolName)
+                .frame(width: 44, height: 44)
+        }
+    }
+
+    private var symbolName: String {
         switch item.kind {
-        case .image:
-            RoundedRectangle(cornerRadius: 6)
-                .fill(.quaternary)
-                .frame(width: 44, height: 44)
-                .overlay(Image(systemName: "photo"))
-        case .file:
-            Image(systemName: "doc")
-                .frame(width: 44, height: 44)
-        case .link:
-            Image(systemName: "link")
-                .frame(width: 44, height: 44)
-        case .text, .richText:
-            Image(systemName: "text.alignleft")
-                .frame(width: 44, height: 44)
+        case .image: return "photo"
+        case .file: return "doc"
+        case .pdf: return "doc.richtext"
+        case .link: return "link"
+        case .text, .richText: return "text.alignleft"
         }
     }
 }

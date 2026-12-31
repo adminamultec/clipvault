@@ -12,7 +12,7 @@ struct MenuBarMenu: View {
         }
         Divider()
         Button("Clear History") {
-            try? appDelegate.historyStore.clearUnpinned()
+            try? appDelegate.historyStore.clearHistory()
         }
         SettingsLink()
         Divider()

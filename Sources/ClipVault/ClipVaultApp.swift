@@ -10,7 +10,9 @@ struct ClipVaultApp: App {
         }
 
         Settings {
-            SettingsView(settings: appDelegate.settings)
+            SettingsView(settings: appDelegate.settings) {
+                appDelegate.applyLaunchAtLogin()
+            }
         }
     }
 }

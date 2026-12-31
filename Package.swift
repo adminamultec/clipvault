@@ -18,7 +18,11 @@ let package = Package(
                 .linkedFramework("SwiftUI"),
                 .linkedFramework("Carbon"),
                 .linkedFramework("Security"),
-                .linkedFramework("CryptoKit")
+                .linkedFramework("CryptoKit"),
+                .linkedFramework("Vision"),
+                .linkedFramework("PDFKit"),
+                .linkedFramework("ApplicationServices"),
+                .linkedFramework("ServiceManagement")
             ]
         ),
         .testTarget(

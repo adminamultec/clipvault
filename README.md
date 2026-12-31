@@ -6,7 +6,7 @@ This repository is the standalone ClipVault project. It is separate from any oth
 
 ## Status
 
-This tree is scaffolding only. The major pieces exist as types and stubbed interfaces. Capture, paste, encryption, OCR, and persistence are not fully implemented yet.
+This tree is a working first implementation. ClipVault watches the pasteboard, stores encrypted history, opens with Control-V, and pastes the chosen item back into the previous app.
 
 ## What it is meant to do
 
@@ -68,7 +68,7 @@ swift build
 swift run ClipVault
 ```
 
-The first real build will still be a stub app: it should launch, register the shortcut, and show the picker shell. Full clipboard capture comes after this scaffold.
+On first launch the app creates a random history key and stores it in the login Keychain. Grant Accessibility when asked so ClipVault can paste into the previous app. If Accessibility is denied, the chosen item is still placed on the clipboard.
 
 ## Security notes
 
