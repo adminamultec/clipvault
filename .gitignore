@@ -1,0 +1,137 @@
+# ClipVault is a public GitHub repository.
+# Anyone can read every committed file. Secrets must never be committed.
+# Keep keys, tokens, passwords, and Keychain material out of git.
+# Store secrets in the macOS Keychain, or in local environment variables
+# that stay on the machine and are never added to the repository.
+
+# -----------------------------------------------------------------------------
+# Secrets and credential material
+# -----------------------------------------------------------------------------
+.env
+.env.*
+*.env
+*secret*
+*Secret*
+*SECRET*
+*password*
+*Password*
+*PASSWORD*
+*credential*
+*Credential*
+*CREDENTIAL*
+*.pem
+*.p12
+*.pfx
+*.key
+*.keystore
+*.jks
+*.mobileprovision
+*.provisionprofile
+*keychain*
+*Keychain*
+*KEYCHAIN*
+*.keychain
+*.keychain-db
+*api*token*
+*api_token*
+*api-token*
+*APIToken*
+*apitoken*
+*.token
+auth.json
+credentials.json
+secrets.json
+Secrets.plist
+secrets.plist
+
+# Keep real source and docs tracked even if a filename contains words like
+# Keychain. Secret *files* stay ignored by the patterns above.
+!*.swift
+!*.md
+!Package.swift
+!Info.plist
+!*.h
+!*.entitlements
+
+# -----------------------------------------------------------------------------
+# Xcode
+# -----------------------------------------------------------------------------
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+*.xcuserdatad
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+timeline.xctimeline
+playground.xcworkspace
+*.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# -----------------------------------------------------------------------------
+# Build artifacts
+# -----------------------------------------------------------------------------
+DerivedData/
+build/
+Build/
+.build/
+*.o
+*.a
+*.dylib
+
+# -----------------------------------------------------------------------------
+# Swift Package Manager
+# -----------------------------------------------------------------------------
+.swiftpm/
+Packages/
+*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+.netrc
+
+# -----------------------------------------------------------------------------
+# fastlane
+# -----------------------------------------------------------------------------
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+fastlane/readme.md
+
+# -----------------------------------------------------------------------------
+# Carthage
+# -----------------------------------------------------------------------------
+Carthage/Build/
+Carthage/Checkouts/
+
+# -----------------------------------------------------------------------------
+# CocoaPods
+# -----------------------------------------------------------------------------
+Pods/
+
+# -----------------------------------------------------------------------------
+# macOS
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# -----------------------------------------------------------------------------
+# Editors and IDEs
+# -----------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.orig
+.project
+.classpath
+.settings/
