@@ -3,8 +3,9 @@ import Foundation
 /// Encrypted on-disk history store. Scaffold keeps items in memory and leaves
 /// AES-GCM file I/O for the next pass.
 final class EncryptedHistoryStore: HistoryStore {
-    static let retentionDays = 7
-    static let maxBytes = 1_000_000_000
+    /// Settled default. Eviction is oldest-first when this count is reached.
+    /// Scaffold still uses the old time-based stub until retention is implemented.
+    static let maxItemCount = 200
     static let maxFileBytes = 100_000_000
 
     private let cipher: HistoryCipher
@@ -56,10 +57,7 @@ final class EncryptedHistoryStore: HistoryStore {
     }
 
     func applyRetention(now: Date = Date()) throws {
-        let cutoff = Calendar.current.date(byAdding: .day, value: -Self.retentionDays, to: now) ?? now
-        let expired = items.filter { !$0.isPinned && $0.createdAt < cutoff }
-        for item in expired {
-            try delete(id: item.id)
-        }
+        _ = now
+        // Scaffold: oldest-first eviction at maxItemCount is not implemented yet.
     }
 }

@@ -8,6 +8,7 @@ ClipVault is a public GitHub repository. Anyone can read the source. That is acc
 - Obscurity is not a control.
 - The global shortcut is Control-V.
 - The picker is a mixed chronological list of image thumbnails and text snippets.
+- History retention is a fixed cap of 200 items, with oldest-first eviction.
 - On-disk clipboard history uses authenticated encryption, currently planned as AES-GCM. Ed25519 is not used for history encryption.
 - History keys are Keychain-only. The app generates a random key at first launch and stores it in the macOS login Keychain. There is no user-set password fallback.
 - If the Keychain entry is lost — Keychain reset, different user account, or a full Mac wipe — the encrypted clipboard history is unrecoverable and the user starts fresh.

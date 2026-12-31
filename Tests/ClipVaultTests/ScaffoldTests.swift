@@ -9,8 +9,7 @@ final class ScaffoldTests: XCTestCase {
     }
 
     func testRetentionConstantsMatchSpec() {
-        XCTAssertEqual(EncryptedHistoryStore.retentionDays, 7)
-        XCTAssertEqual(EncryptedHistoryStore.maxBytes, 1_000_000_000)
+        XCTAssertEqual(EncryptedHistoryStore.maxItemCount, 200)
         XCTAssertEqual(EncryptedHistoryStore.maxFileBytes, 100_000_000)
     }
 
