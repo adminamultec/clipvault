@@ -4,10 +4,15 @@ ClipVault is a public GitHub repository. Anyone can read the source. That is acc
 
 ## Settled posture
 
-- The repository is public.
+- The repository is public: https://github.com/adminamultec/clipvault
 - Obscurity is not a control.
-- On-disk clipboard history must use authenticated encryption, currently planned as AES-GCM.
-- History keys must come from the user's login Keychain, not from source, plists, or committed config.
+- The global shortcut is Control-V.
+- The picker is a mixed chronological list of image thumbnails and text snippets.
+- On-disk clipboard history uses authenticated encryption, currently planned as AES-GCM. Ed25519 is not used for history encryption.
+- History keys are Keychain-only. The app generates a random key at first launch and stores it in the macOS login Keychain. There is no user-set password fallback.
+- If the Keychain entry is lost — Keychain reset, different user account, or a full Mac wipe — the encrypted clipboard history is unrecoverable and the user starts fresh.
+- A normal reinstall keeps the Keychain entry, so history survives.
+- History keys must not come from source, plists, or committed config.
 - No API keys, tokens, credentials, or other secrets may ever be committed.
 - Concealed, transient, and auto-generated pasteboard items must be skipped before they are read or stored.
 

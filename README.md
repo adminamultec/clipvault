@@ -75,6 +75,7 @@ The source is public. Transparency is intended. Security cannot depend on hiding
 
 - History files are meant to be ciphertext, not plaintext JSON or image dumps.
 - On-disk history uses authenticated encryption (AES-GCM). Keys come from the login Keychain, not from source, config files, or compiled-in secrets.
+- Key handling is Keychain-only: a random key is created at first launch and stored in the login Keychain. There is no user password fallback. If that Keychain entry is lost, history cannot be recovered. A normal reinstall keeps the entry, so history survives.
 - No API keys, tokens, credentials, or other secrets may be committed.
 - Concealed pasteboard markers must be checked before any clip is read or stored.
 - Auto-paste will need Accessibility permission in a later pass. This scaffold does not request it.
