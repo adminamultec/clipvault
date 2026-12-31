@@ -45,4 +45,12 @@ final class ScaffoldTests: XCTestCase {
         XCTAssertEqual(EncryptedHistoryStore.maxItemCount, 200)
         XCTAssertEqual(EncryptedHistoryStore.maxFileBytes, 100_000_000)
     }
+
+    func testPasswordLikeStringsAreTreatedAsConcealed() {
+        XCTAssertTrue(PasteboardCapture.looksLikePassword("Tr0ub4dor&3xtra"))
+        XCTAssertTrue(PasteboardCapture.looksLikePassword("correcthorsebatterystaple1"))
+        XCTAssertFalse(PasteboardCapture.looksLikePassword("hello world"))
+        XCTAssertFalse(PasteboardCapture.looksLikePassword("https://example.com/login"))
+        XCTAssertFalse(PasteboardCapture.looksLikePassword("ClipVault"))
+    }
 }

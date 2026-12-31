@@ -41,7 +41,7 @@ final class GlobalHotKey {
             &handlerRef
         )
 
-        var hotKeyID = EventHotKeyID(signature: signature, id: 1)
+        let hotKeyID = EventHotKeyID(signature: signature, id: 1)
         RegisterEventHotKey(
             UInt32(kVK_ANSI_V),
             UInt32(controlKey),

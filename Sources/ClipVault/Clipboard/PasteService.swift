@@ -12,10 +12,20 @@ final class PasteService {
         self.monitor = monitor
     }
 
+    static var pasteTempDirectory: URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("ClipVaultPaste", isDirectory: true)
+    }
+
+    static func wipePasteTempDirectory() {
+        let url = pasteTempDirectory
+        guard FileManager.default.fileExists(atPath: url.path) else { return }
+        try? FileManager.default.removeItem(at: url)
+    }
+
     func paste(_ item: ClipboardItem, into target: NSRunningApplication?, plainText: Bool = false) throws {
         try writeToPasteboard(item, plainText: plainText)
         monitor.ignoreNextChange()
-        activateAndPaste(target)
+        activateAndPaste(target, wipeTempAfterPaste: item.kind == .file && !plainText)
     }
 
     func writeToPasteboard(_ item: ClipboardItem, plainText: Bool) throws {
@@ -23,7 +33,7 @@ final class PasteService {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
 
-        if plainText, let text = plainText(from: payload, item: item) {
+        if plainText, let text = plainTextString(from: payload, item: item) {
             pasteboard.setString(text, forType: .string)
             return
         }
@@ -41,7 +51,8 @@ final class PasteService {
     }
 
     private func writeFiles(_ payload: ClipPayload, to pasteboard: NSPasteboard) throws {
-        let tempRoot = FileManager.default.temporaryDirectory.appendingPathComponent("ClipVaultPaste", isDirectory: true)
+        Self.wipePasteTempDirectory()
+        let tempRoot = Self.pasteTempDirectory
         try FileManager.default.createDirectory(at: tempRoot, withIntermediateDirectories: true)
         var urls: [URL] = []
         for name in payload.fileNames {
@@ -55,26 +66,36 @@ final class PasteService {
         pasteboard.writeObjects(urls as [NSURL])
     }
 
-    private func plainText(from payload: ClipPayload, item: ClipboardItem) -> String? {
+    private func plainTextString(from payload: ClipPayload, item: ClipboardItem) -> String? {
         if let data = payload.representations.first(where: { $0.type == NSPasteboard.PasteboardType.string.rawValue })?.data {
             return String(data: data, encoding: .utf8)
         }
         return item.previewText
     }
 
-    private func activateAndPaste(_ target: NSRunningApplication?) {
-        target?.activate(options: [.activateIgnoringOtherApps])
+    private func activateAndPaste(_ target: NSRunningApplication?, wipeTempAfterPaste: Bool) {
+        target?.activate()
         guard AXIsProcessTrusted() else {
             promptForAccessibility()
             return
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
             Self.postCommandV()
+            if wipeTempAfterPaste {
+                // Give the target app time to read the temporary file URLs.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                    Self.wipePasteTempDirectory()
+                }
+            }
         }
     }
 
+    /// The system accessibility prompt must run on the main actor.
+    /// `kAXTrustedCheckOptionPrompt` is imported as a mutable C global, so the
+    /// documented option name is used instead of reading that shared var.
+    @MainActor
     private func promptForAccessibility() {
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
         _ = AXIsProcessTrustedWithOptions(options)
     }
 

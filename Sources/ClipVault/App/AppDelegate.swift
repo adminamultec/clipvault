@@ -34,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        PasteService.wipePasteTempDirectory()
         applyLaunchAtLogin()
         pasteboardMonitor.start()
         hotKey.registerControlV { [weak self] in
@@ -44,6 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         hotKey.unregister()
         pasteboardMonitor.stop()
+        PasteService.wipePasteTempDirectory()
     }
 
     func applyLaunchAtLogin() {

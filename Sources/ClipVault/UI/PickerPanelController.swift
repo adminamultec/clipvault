@@ -35,7 +35,7 @@ final class PickerPanelController {
         self.panel = panel
         position(panel)
         panel.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
+        NSApp.activate()
         installKeyMonitor()
     }
 
@@ -71,7 +71,7 @@ final class PickerPanelController {
                 return nil
             case 53:
                 self.hide()
-                self.previousApp?.activate(options: [.activateIgnoringOtherApps])
+                self.previousApp?.activate()
                 return nil
             default:
                 return event
@@ -110,7 +110,7 @@ final class PickerPanelController {
                 },
                 onClose: { [weak self] in
                     self?.hide()
-                    self?.previousApp?.activate(options: [.activateIgnoringOtherApps])
+                    self?.previousApp?.activate()
                 }
             )
         )
