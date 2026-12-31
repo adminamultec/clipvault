@@ -88,4 +88,4 @@ The source is public. Transparency is intended. Security cannot depend on hiding
 
 ## License
 
-Public source. No license file yet.
+This project is open source under the MIT license. See [LICENSE](LICENSE).
